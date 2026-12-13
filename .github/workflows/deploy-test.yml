@@ -1,0 +1,29 @@
+name: Заливка на test.selmoire.ru
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Берем файлы из репозитория
+        uses: actions/checkout@v4
+
+      - name: Копируем на хостинг Рег.ру
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: server52.hosting.reg.ru
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            CNAME
+            README.md
+            api/**
