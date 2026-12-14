@@ -567,10 +567,10 @@ html body.sk-perl[data-theme]{--text:#4b3560;--muted:#8d78a6;--accent:#b862b0;--
 html body.sk-perl #scene .ph-dim,html body.sk-perl #pbg .ph-dim{background:linear-gradient(180deg,rgba(10,6,16,.35),rgba(10,6,16,.05) 30%,rgba(10,6,16,.1) 70%,rgba(10,6,16,.35))!important}
 html body.sk-perl.lbg #scene .ph-dim,html body.sk-perl.lbg #pbg .ph-dim{background:linear-gradient(180deg,rgba(255,250,252,.35),rgba(255,250,252,0) 30%,rgba(255,250,252,.05) 70%,rgba(255,250,252,.3))!important}
 html body.sk-perl .card,html body.sk-perl .mini,html body.sk-perl .book,html body.sk-perl .stage,html body.sk-perl .tabbar{position:relative;border:0!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;
- background:linear-gradient(125deg,rgba(255,226,240,.9) 0%,rgba(238,226,255,.88) 30%,rgba(222,246,248,.86) 55%,rgba(255,236,226,.88) 78%,rgba(246,224,255,.9) 100%)!important;
- box-shadow:0 0 0 2px rgba(255,255,255,.75),0 0 14px 4px rgba(255,255,255,.55),0 0 30px rgba(240,180,230,.45),inset 0 1px 1px #fff,0 14px 26px rgba(80,50,110,.25)!important}
+ background:linear-gradient(125deg,rgba(236,208,226,.8) 0%,rgba(218,206,240,.78) 30%,rgba(204,226,232,.76) 55%,rgba(236,216,210,.78) 78%,rgba(226,206,238,.8) 100%)!important;
+ box-shadow:0 0 0 1.5px rgba(255,255,255,.4),0 0 14px rgba(230,170,220,.18),inset 0 1px 1px rgba(255,255,255,.6),0 12px 24px rgba(40,20,60,.3)!important}
 html body.sk-perl .card:before,html body.sk-perl .mini:before,html body.sk-perl .book:before,html body.sk-perl .tabbar:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
- background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.95) 0 1.5px,transparent 2.5px),radial-gradient(circle at 86% 30%,rgba(255,255,255,.9) 0 1.2px,transparent 2px),radial-gradient(circle at 70% 82%,rgba(255,255,255,.9) 0 1.5px,transparent 2.5px),radial-gradient(circle at 34% 70%,rgba(255,255,255,.8) 0 1px,transparent 2px),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,transparent 60%)}
+ background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.95) 0 1.5px,transparent 2.5px),radial-gradient(circle at 86% 30%,rgba(255,255,255,.9) 0 1.2px,transparent 2px),radial-gradient(circle at 70% 82%,rgba(255,255,255,.9) 0 1.5px,transparent 2.5px),radial-gradient(circle at 34% 70%,rgba(255,255,255,.8) 0 1px,transparent 2px),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%)}
 html body.sk-perl .card>*,html body.sk-perl .mini>*,html body.sk-perl .book>*{position:relative}
 html body.sk-perl .card,html body.sk-perl .stage{border-radius:30px!important}
 html body.sk-perl .mini,html body.sk-perl .book{border-radius:26px!important}
@@ -591,6 +591,15 @@ html body.sk-perl .tabbar button.on span{color:#9a4fb8!important}
 html body[class*=sk-] .tabbar{position:fixed!important}
 html body[class*=sk-] .ab-q{position:absolute!important}
 #toast,.toast{z-index:9800!important}
+
+html body[class*=sk-]{--ucard:transparent;--uline:transparent}
+html body.sk-perl .card,html body.sk-perl .mini,html body.sk-perl .srow,html body.sk-perl .book,html body.sk-perl .stage .pet-info{--text:#3a2a48;--muted:#6e5a80;color:#3a2a48}
+html body.sk-perl[data-ui] .tabbar button{color:#7a6590!important}
+html body.sk-perl[data-ui] .tabbar button.on{color:#5b2a86!important}
+
+body[data-ui] .slist .srow{border:0!important;border-radius:0!important;background-color:transparent!important;box-shadow:none!important}
+body[data-ui] .slist .srow+.srow{border-top:1px solid var(--uline)!important}
+body[data-ui] .card.slist{overflow:hidden}
 </style>
 <script>
 var HERO_FULL={},BG_IMG={},FAM_IMG={};
@@ -7719,7 +7728,7 @@ function plApply(){const b=document.body;['sk-puz','sk-neon','sk-perl','pbg','pb
   else{if(pb)pb.remove();b.classList.toggle('lbg',plLightTheme())}
   if(sk)b.classList.add('sk-'+sk);plTabs(!!sk)}
 function plTabs(on){document.querySelectorAll('.tabbar button').forEach(bt=>{const v=bt.dataset.v,ic=bt.querySelector('.tic');
-  if(on&&PL_TAB_SVG[v]){if(ic)return;[...bt.childNodes].forEach(n=>{if(n.nodeType===3&&n.nodeValue.trim()){bt.dataset.em=n.nodeValue;n.remove()}});const o=document.createElement('i');o.className='tic';o.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+PL_TAB_SVG[v]+'</svg>';bt.prepend(o)}
+  if(on&&PL_TAB_SVG[v]){if(ic||bt.querySelector('svg'))return;[...bt.childNodes].forEach(n=>{if(n.nodeType===3&&n.nodeValue.trim()){bt.dataset.em=n.nodeValue;n.remove()}});const o=document.createElement('i');o.className='tic';o.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+PL_TAB_SVG[v]+'</svg>';bt.prepend(o)}
   else if(!on&&ic){ic.remove();if(bt.dataset.em){bt.prepend(document.createTextNode(bt.dataset.em));delete bt.dataset.em}}})}
 
 /* --- экран подписки --- */
