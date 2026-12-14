@@ -428,9 +428,9 @@ body.lbg #pbg .ph-dim{background:linear-gradient(180deg,rgba(255,250,252,.3),rgb
 .plsk button{border:0;background:none;color:var(--text);font:800 13px Nunito,sans-serif;padding:0}
 .plsk button i{display:block;height:96px;border-radius:18px;margin-bottom:6px;border:2px solid transparent}
 .plsk button.on i{border-color:var(--accent)}
-.plsk .s-puz{background:linear-gradient(165deg,rgba(235,215,255,.5),rgba(70,35,130,.6) 45%,rgba(22,8,46,.9));box-shadow:inset 0 0 0 1.5px rgba(230,205,255,.7),inset 0 3px 2px -1px #fff,0 0 18px rgba(170,110,255,.5)}
-.plsk .s-neon{background:linear-gradient(165deg,#1a0f3a,#060412) padding-box,linear-gradient(125deg,#39d0ff,#7b5cff,#c46bff) border-box!important;border:2px solid transparent!important;box-shadow:0 0 16px rgba(110,90,255,.5)}
-.plsk .s-perl{background:linear-gradient(125deg,#ffe2f0,#eee2ff 30%,#def6f8 55%,#ffece2 78%,#f6e0ff);box-shadow:0 0 0 2px #fff,0 0 14px rgba(240,180,230,.6)}
+.plsk .s-puz,.uiopt i.s-puz{background:linear-gradient(165deg,rgba(235,215,255,.5),rgba(70,35,130,.6) 45%,rgba(22,8,46,.9));box-shadow:inset 0 0 0 1.5px rgba(230,205,255,.7),inset 0 3px 2px -1px #fff,0 0 18px rgba(170,110,255,.5)}
+.plsk .s-neon,.uiopt i.s-neon{background:linear-gradient(165deg,#1a0f3a,#060412) padding-box,linear-gradient(125deg,#39d0ff,#7b5cff,#c46bff) border-box!important;border:2px solid transparent!important;box-shadow:0 0 16px rgba(110,90,255,.5)}
+.plsk .s-perl,.uiopt i.s-perl{background:linear-gradient(125deg,#ffe2f0,#eee2ff 30%,#def6f8 55%,#ffece2 78%,#f6e0ff);box-shadow:0 0 0 2px #fff,0 0 14px rgba(240,180,230,.6)}
 .plsk .s-none{background:var(--card2);display:flex!important;align-items:center;justify-content:center;font-size:26px}
 /* extended stats */
 .xs-hd{text-align:center;margin:22px 0 12px}
@@ -600,6 +600,9 @@ html body.sk-perl[data-ui] .tabbar button.on{color:#5b2a86!important}
 body[data-ui] .slist .srow{border:0!important;border-radius:0!important;background-color:transparent!important;box-shadow:none!important}
 body[data-ui] .slist .srow+.srow{border-top:1px solid var(--uline)!important}
 body[data-ui] .card.slist{overflow:hidden}
+
+.uiopt,.themes button{position:relative}
+.pl-lk{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#7b4dff,#d64aa8);color:#fff;display:flex;align-items:center;justify-content:center;font:900 12px Nunito,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.35);z-index:2}
 </style>
 <script>
 var HERO_FULL={},BG_IMG={},FAM_IMG={};
@@ -7749,8 +7752,20 @@ ${R('Читалка',0)}${R('Расширенная статистика',0)}${R
 function plusPay(){let d=document.getElementById('pw');if(!d){d=document.createElement('div');d.id='pw';document.body.appendChild(d)}d.innerHTML=plPayHTML()}
 
 /* --- настройки --- */
-function plSetCard(){if(!PLUS_ON())return '';const p=isPlus(),bg=S.plusBg&&window.PLUS_BG&&PLUS_BG[S.plusBg],sk=PL_SKINS.find(x=>x[0]===S.plusSkin);
-  return `<div class="card slist">${p?'':setRow('plusPay','💎','Сельмуар+','Попробовать 7 дней бесплатно')}${setRow('plusBgPick','🖼','Фон Сельмуар+',S.plusBg?(bg?bg.n:'Выбран'):'Как в оформлении')}${setRow('plusSkinPick','✨','Оформление Сельмуар+',sk?sk[1]:'Обычное')}${IS_OWN()?setRow('plusFake','🧪','Тест подписки (видишь только ты)',p?'Подписка включена':'Подписка выключена'):''}</div>`}
+function plSetCard(){if(!PLUS_ON())return '';const p=isPlus(),own=IS_OWN();if(p&&!own)return '';
+  return `<div class="card slist">${p?'':setRow('plusPay','💎','Сельмуар+','Попробовать 7 дней бесплатно')}${own?setRow('plusFake','🧪','Тест подписки (видишь только ты)',p?'Подписка включена':'Подписка выключена'):''}</div>`}
+const PL_BG_N=[['romashki','Ромашки в воде'],['balkon','Балкон над облаками'],['zamok','Замок над облаками'],['les','Волшебный лес'],['chasha','Изумрудная чаща'],['drakon','Дракон на башне']];
+function plThemeAdd(h){if(!PLUS_ON())return h;const k=curKind(),p=isPlus(),bd=v=>`<span class="pl-lk">${p?'+':'🔒'}</span>`;
+  const sk=p?S.plusSkin:'',bg=p?S.plusBg:'';
+  const sb=PL_SKINS.map(([v,n])=>`<button class="uiopt${sk===v?' on':''}" data-a="plusSkin" data-v="${v}"><i class="s-${v}"></i>${n}${bd()}</button>`).join('');
+  if(k==='pet'){const a=h.indexOf('<div class="themes"');if(a>0)h=h.slice(0,a)+`<div class="sec-h">Стиль</div><div class="uiopts"><button class="uiopt${sk?'':' on'}" data-a="plusSkin" data-v=""><i class="u-def"></i>Как сейчас</button>${sb}</div><div class="sec-h">Фон</div>`+h.slice(a)}
+  else{if(sk)h=h.replace(/class="uiopt on"/g,'class="uiopt"');const a=h.indexOf('<div class="uiopts">');const e=h.indexOf('</div>',a);if(a>=0&&e>0)h=h.slice(0,e)+sb+h.slice(e)}
+  if(bg)h=h.replace(/(data-a="theme" data-v="[^"]*") class="on"/g,'$1 class=""');
+  const ld=!!window.PLUS_BG;if(!ld)plBgLoad(()=>{if(sheetKind==='theme')openSheet(themeSheet(),'theme')});
+  const bb=PL_BG_N.map(([v,n])=>`<button data-a="plusBg" data-v="${v}" class="${bg===v?'on':''}"><i style="background:${ld&&PLUS_BG[v]?`url(${PLUS_BG[v].t}) center/cover`:'linear-gradient(160deg,#3a2a52,#141020)'}"></i>${n}${bd()}</button>`).join('');
+  const t=h.indexOf('<div class="themes"');const te=h.indexOf('</div>',t);
+  if(t>=0&&te>0)h=h.slice(0,te+6)+`<div class="sec-h" style="margin-top:18px">Сельмуар+</div><div class="themes" style="grid-template-columns:repeat(3,1fr);gap:14px">${bb}</div>`+h.slice(te+6);
+  return h}
 function plBgSheet(){const cur=S.plusBg||'';const lock=isPlus()?'':'<span class="lk">🔒</span>';
   return `<h3>🖼 Фон Сельмуар+</h3><p class="hint" style="margin:-6px 0 12px">Фон выбирается отдельно от оформления и подходит к любому.</p><div class="plg">
 <button class="none${cur?'':' on'}" data-a="plusBg" data-v=""><i>🎨</i>Как в оформлении</button>${Object.entries(PLUS_BG||{}).map(([k,B])=>`<button class="${cur===k?'on':''}" data-a="plusBg" data-v="${k}"><i style="background-image:url(${B.t})"></i>${lock}${esc(B.n)}</button>`).join('')}</div>`}
@@ -7871,9 +7886,9 @@ const plusActions={
   plusBuy:()=>{if(!plOk){toast('Отметь галочку согласия на автопродление');return}if(IS_OWN()){lsSet('selm-plus-fake','1');$('#pw').remove();render();plApply();toast('🧪 Тест: подписка включена. Оплата заработает после подключения ЮKassa')}else toast('Оплата появится совсем скоро 🖤')},
   plusFake:()=>{lsSet('selm-plus-fake',isPlus()?'0':'1');render();toast(isPlus()?'🧪 Подписка включена':'🧪 Подписка выключена')},
   plusBgPick:()=>{plBgLoad(()=>openSheet(plBgSheet(),'plusbg'));if(!window.PLUS_BG)toast('Загружаю фоны…')},
-  plusBg:d=>{if(!isPlus()){closeSheet(true);plusPay();return}S.plusBg=d.v||'';if(S.plusBg&&!S.plusSkin)S.plusSkin=PLUS_BG[S.plusBg].l?'perl':'puz';save();openSheet(plBgSheet(),'plusbg');render()},
+  plusBg:d=>{if(!isPlus()){closeSheet(true);plusPay();return}S.plusBg=d.v||'';save();render();openSheet(themeSheet(),'theme')},
   plusSkinPick:()=>openSheet(plSkinSheet(),'plusskin'),
-  plusSkin:d=>{if(!isPlus()&&d.v){closeSheet(true);plusPay();return}S.plusSkin=d.v||'';save();openSheet(plSkinSheet(),'plusskin');render()},
+  plusSkin:d=>{if(!isPlus()&&d.v){closeSheet(true);plusPay();return}S.plusSkin=d.v||'';save();render();openSheet(themeSheet(),'theme')},
   plusManage:()=>openSheet(`<h3>Управлять подпиской</h3><div class="card slist">${setRow('plusSoon','🔁','Сменить тариф','Год или месяц')}${setRow('plusSoon','⏸','Отключить автопродление','Подписка будет работать до конца оплаченного срока')}${setRow('plusSoon','💳','Отвязать карту','')}</div>`,'plusm'),
   plusSoon:()=>toast('Заработает после подключения ЮKassa'),
   xsP:d=>{xsP=d.v;render()},
@@ -7902,6 +7917,7 @@ plusActions.abLic=async()=>{let t='';try{t=await (await fetch('licenses.txt',{ca
 {const _s=save;save=function(){const r=_s.apply(this,arguments);try{plAutoKick()}catch(e){}return r}}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{plApply()}catch(e){}try{plOwnerCheck()}catch(e){}return r}}
 {const _st=statsHTML;statsHTML=function(){return _st.apply(this,arguments)+plusStatsHTML()}}
+{const _th=themeSheet;themeSheet=function(){return plThemeAdd(_th.apply(this,arguments))}}
 {const _n=rdApplyNames;rdApplyNames=function(f){_n.apply(this,arguments);if(RD_OWN()){try{rdDictApply(f)}catch(e){}try{rdAccApply(f)}catch(e){}}}}
 {const _t=rdTheme;rdTheme=function(){const r=_t.apply(this,arguments);try{rdPlusApply()}catch(e){}return r}}
 
@@ -8007,8 +8023,8 @@ const A={
   mode:d=>{if(sheetKind)closeSheet(true);if(d.v==='fam'){S.mode='fam';if(!S.famOn){S.famOn=true;const e=newEgg(S.pets.map(p=>p.species),'fam');S.pets.push(e);S.activeFam=e.id;checkEggs();setTimeout(()=>toast('🔮 Тебе досталось зачарованное яйцо…'),400)}}else if(d.v==='boys'){S.mode='boys';if(!S.boysOn){S.boysOn=true;const e=newEgg([], 'boy');S.pets.push(e);S.activeBoy=e.id;checkEggs();setTimeout(()=>toast('💌 Тебе пришло таинственное письмо…'),400)}}else S.mode='pets';save();tab='home';render();window.scrollTo(0,0)},
   unmaskGo:(d,el)=>{const w=el.closest('.umw');if(!w||w.classList.contains('go'))return;w.classList.add('go');setTimeout(()=>w.classList.add('done'),4300)},
   unmaskReplay:d=>openSheet(unmaskSheet(d.id),'unmask'),
-  uiPick:d=>{if(curKind()==='boy')S.uiBoys=d.v;else if(curKind()==='fam')S.uiFam=d.v;save();render();openSheet(themeSheet(),'theme')},
-  theme:d=>{if(FAMM())S.themeFam=d.v;else if(BOYM())S.themeBoys=d.v;else S.theme=d.v;save();render();if(sheetKind==='theme')openSheet(themeSheet(),'theme')},
+  uiPick:d=>{S.plusSkin='';if(curKind()==='boy')S.uiBoys=d.v;else if(curKind()==='fam')S.uiFam=d.v;save();render();openSheet(themeSheet(),'theme')},
+  theme:d=>{S.plusBg='';if(FAMM())S.themeFam=d.v;else if(BOYM())S.themeBoys=d.v;else S.theme=d.v;save();render();if(sheetKind==='theme')openSheet(themeSheet(),'theme')},
   setTheme:()=>openSheet(themeSheet(),'theme'),
   setMode:()=>openSheet(modeSheet(),'mode'),
   setGoal:()=>openSheet(goalSheet(),'goal'),
