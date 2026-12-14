@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" style="background:#07040d">
 <head>
 <meta charset="utf-8">
 <meta name="app-ver" content="2026-12-14-105">
@@ -605,6 +605,24 @@ body[data-ui] .card.slist{overflow:hidden}
 .pl-lk{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#7b4dff,#d64aa8);color:#fff;display:flex;align-items:center;justify-content:center;font:900 12px Nunito,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.35);z-index:2}
 
 #bootSlow{margin-top:14px;font:600 12px Nunito,sans-serif;color:rgba(230,220,255,.7);text-align:center}
+
+#feedPop{position:fixed;z-index:9700;transform:translate(-50%,-100%);background:rgba(20,12,34,.94);color:#fff;border:1px solid rgba(214,180,255,.45);border-radius:16px;padding:9px 14px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 18px rgba(190,120,255,.35);pointer-events:none;animation:fpIn .35s ease;transition:opacity .45s,transform .45s;max-width:80vw}
+#feedPop b{display:block;font:800 15px Nunito,sans-serif}
+#feedPop small{display:block;font:600 12px Nunito,sans-serif;color:#d8c8f0;margin-top:2px}
+#feedPop.go{opacity:0;transform:translate(-50%,-130%)}
+@keyframes fpIn{from{opacity:0;transform:translate(-50%,-70%)}to{opacity:1;transform:translate(-50%,-100%)}}
+#plConf{position:fixed;inset:0;z-index:9650;background:rgba(5,4,12,.6);display:flex;align-items:center;justify-content:center;padding:24px}
+#plConf .pc-in{width:100%;max-width:340px;background:#171126;color:#f1eafc;border:1px solid rgba(214,180,255,.35);border-radius:22px;padding:20px;text-align:center;font-family:Nunito,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#plConf b{display:block;font:italic 700 22px 'Cormorant Garamond',serif;margin-bottom:8px}
+#plConf p{font-size:14px;line-height:1.45;color:#d2c6e6;margin:0 0 14px}
+#plConf .pc-no{color:#f0b8d0}
+#plConf button{display:block;width:100%;border:0;border-radius:999px;padding:13px;font:800 14px Nunito,sans-serif;margin-top:8px}
+#plConf .pc-go{background:linear-gradient(100deg,#7b4dff,#d64aa8);color:#fff}
+#plConf .pc-x{background:rgba(255,255,255,.08);color:#e6dcff}
+.adv-need.pl-ck{background:rgba(8,12,28,.55);font-weight:600;color:#e8dcc0}
+.adv-need.pl-obs{border:1px solid rgba(244,217,153,.5)}
+.adv-need .pl-ckb{display:block;margin:10px auto 4px;border:0;border-radius:999px;padding:10px 18px;font:800 13px Nunito,sans-serif;background:linear-gradient(100deg,#c9a24a,#f4d999);color:#2a1d05}
+.adv-need small{display:block;opacity:.7;font-size:11.5px}
 </style>
 <script>
 var HERO_FULL={},BG_IMG={},FAM_IMG={};
@@ -612,11 +630,11 @@ var HERO_FULL={},BG_IMG={},FAM_IMG={};
 try{j=JSON.parse(localStorage.getItem('knizhny-pitomets-v1')||'null')}catch(e){}
 var m=j&&j.mode,th=m==='boys'?(j.themeBoys||'library'):m==='fam'?(j.themeFam||'witch'):((j&&j.theme)||'night');
 var PH={golden:1,silk:1,penthouse:1,neon:1,gothic:1,inferno:1,lamp:1,fae:1,noir:1,bloodmoon:1,witch:1,dragon:1,frost:1};
-B.need.f=1;if(!j||!j.seenIntro||m==='boys')B.need.h=1;if(m==='fam')B.need.c=1;if(/^w_/.test(th))B.need.w=1;if(PH[th])B.need.b=1;var mo=new Date().getMonth();if((m==='boys'||m==='fam')&&(mo===11||mo<=1))B.need.a=1;
+B.need.f=1;if(!j||!j.seenIntro||m==='boys')B.need.h=1;if(m==='fam')B.need.c=1;if(/^w_/.test(th))B.need.w=1;if(PH[th])B.need.b=1;var mo=new Date().getMonth();if((m==='boys'||m==='fam')&&(mo===11||mo<=1))B.need.a=1;if(m==='boys')B.need.d=1;
 var F={h:'heroes.js?v=2',b:'backgrounds.js?v=2',c:'creatures.js?v=2',w:'winter.js',d:'dates.js',e:'extras.js',t:'tarot.js',a:'advent.js?v=2'};
 function ld(k,tr){if(!F[k]||(B['ld_'+k]&&!tr))return;B['ld_'+k]=1;var s=document.createElement('script');s.src=F[k]+(tr?(F[k].indexOf('?')<0?'?':'&')+'r='+tr:'');s.async=true;
- var fin=function(){B.ok[k]=1;if(k==='w'){try{var sc=document.getElementById('scene');if(sc)sc.remove()}catch(e){}}
-  if(window.APP_READY){try{typeof render==='function'&&render()}catch(e){}}window.bootTry();if(needDone())rest()};
+ var fin=function(){B.ok[k]=1;if(k==='w'&&B.need.w){try{var sc=document.getElementById('scene');if(sc)sc.remove()}catch(e){}}
+  if(window.APP_READY&&(B.need[k]||!B.done||(typeof tab!=='undefined'&&tab!=='home'))){try{typeof render==='function'&&render()}catch(e){}}window.bootTry();if(needDone())rest()};
  s.onload=fin;s.onerror=function(){try{s.remove()}catch(e){}var n=(tr||0)+1;setTimeout(function(){ld(k,n)},Math.min(n,4)*2500)};
  document.head.appendChild(s)}
 function needDone(){for(var k in B.need)if(!B.ok[k])return false;return true}
@@ -626,7 +644,7 @@ window.fontsOk=function(){if(B.ok.f)return;var fin=function(){if(B.ok.f)return;B
 setTimeout(function(){window.fontsOk()},25000);
 window.bootStart=function(){if(B.st)return;B.st=1;B.t1=Date.now();for(var k in B.need)ld(k);if(needDone())setTimeout(rest,50);setTimeout(rest,90000);setTimeout(window.bootTry,90100)};
 window.bootTry=function(){if(B.done||!window.APP_READY)return;if(!needDone()&&Date.now()-(B.t1||0)<90000)return;B.done=1;
- var b=document.getElementById('boot');if(b){b.classList.add('go');setTimeout(function(){b.remove()},600)}};
+ var b=document.getElementById('boot');if(b){b.classList.add('go');setTimeout(function(){b.remove();document.documentElement.style.background=''},600)}else document.documentElement.style.background=''};
 })();
 </script>
 <meta name="rating" content="adult">
@@ -6886,7 +6904,7 @@ const ADV_TREAT={"berry": "data:image/webp;base64,UklGRvYjAABXRUJQVlA4IOojAAAwcg
 const advDealLv=()=>advS().deal||1;
 function advLvAt(k){const a=advS(),cur=a.deal||1,h=a.dealHist||[];if(!h.length)return cur;let lv=h[0][1];for(const [d,v] of h)if(d<=k)lv=v;return Math.min(lv,cur)}
 const advNightNeed=k=>k===1?20:Math.round(ADV_DEALS[advLvAt(k)].r*(ADV_SPEC[k]||1));
-function advObsStreak(){const day=Math.min(advDay()||0,31);let st=0;for(let d=2;d<=day;d++){const ok=advLvAt(d)===4&&advCred(dayKey(new Date(ADV_Y,11,d)))>=Math.round(ADV_DEALS[4].r*(ADV_SPEC[d]||1));if(ok)st++;else if(d<day)st=0;if(st>=14)return st}return st}
+function advObsStreak(){const day=Math.min(advDay()||0,31);let st=0;for(let d=2;d<=day;d++){const ok=advLvAt(d)===4&&advCred(dayKey(new Date(ADV_Y,11,d)))>=Math.round(ADV_DEALS[4].r*(ADV_SPEC[d]||1));if(ok||(advS().obsSv||{})[d])st++;else if(d<day)st=0;if(st>=14)return st}return st}
 function advObsOk(){const a=advS();if(a.obs)return true;if((a.deal||0)!==4)return false;if(advObsStreak()>=14){a.obs=1;save();setTimeout(()=>toast('Эрон оставил тебе Обсидиановый трофей. Он уже на полке'),600);return true}return false}
 function advNeed(n){let s=0;for(let k=1;k<=n;k++)s+=advNightNeed(k);return s+(advS().ch.thx==='t'&&n>=4?20:0)}
 const advNN=k=>advNightNeed(k)+(k===4&&advS().ch.thx==='t'?20:0);
@@ -6895,7 +6913,7 @@ function advPay(){const t=advT(),day=Math.min(advDay()||0,31),paid=new Set();let
   if(t&&t.inf){for(let n=1;n<=day;n++)paid.add(n);return {paid,today:1e9,ice}}
   for(let d=1;d<=day;d++){const c=advCred(dayKey(new Date(ADV_Y,11,d))),need=advNN(d);let extra=0;
     if(d===day)today=c;
-    if(c>=need){paid.add(d);extra=c-need}else if(d<day)ice.push({n:d,have:c});
+    const ml=(advS().melt||{})[d];if(c>=need||ml){paid.add(d);extra=c>=need?c-need:0}else if(d<day)ice.push({n:d,have:c});
     while(extra>0&&ice.length&&ice[0].n<d){const e=ice[0],take=Math.min(extra,advNN(e.n)-e.have);e.have+=take;extra-=take;if(e.have>=advNN(e.n)){paid.add(e.n);ice.shift()}}}
   return {paid,today,ice}}
 function advLeft(n,P){P=P||advPay();const day=Math.min(advDay()||0,31);if(n===day)return Math.max(0,advNN(n)-P.today);let s=0;for(const e of P.ice){s+=advNN(e.n)-e.have;if(e.n===n)break}return Math.max(0,s)}
@@ -7090,7 +7108,7 @@ const advActions={
   advW:d=>{const n=+d.n,day=advDay(),s=advState(n,day,advPay()),a=advS();
     if(s==='fut'){toast('Это окошко откроется '+n+' декабря');return}
     if(s==='today'){toast(`Прочитай сегодня еще ${advLeft(n)} стр. — и окошко откроется`);return}
-    if(s==='ice'){toast(`Окошко во льду. Прочитай еще ${advLeft(n)} стр. сверх нормы сегодняшней ночи, чтобы растопить`);return}
+    if(s==='ice'){plusActions.plMeltAsk({n});return}
     if(s==='av'){a.op[n]=1;if(n===15)delete a.ch.catPick;save();advRefresh()}advShowDay(n)},
   advSign:()=>{advS().ch.sign=1;save();advRv=1;advShowDay(1);confetti()},
   advCh:d=>{const a=advS();a.ch[d.k]=d.v;save();advRv=1;advShowDay(advSheetDay());advRefresh()},
@@ -7291,7 +7309,7 @@ function rdShowOff(off,len,nf){const r=rdRangeAt(off,off+(len||1));if(!r)return;
 function rdPeekPg(){const b=S.books[rdB];if(!b||!rdPeek||!rdD)return 0;const t=totalOf(b);if(!t)return 0;const tot=rdD.len.reduce((a,x)=>a+x,0);let p=0;for(let i=0;i<rdPeek.c;i++)p+=rdD.len[i];p+=(rdD.len[rdPeek.c]||0)*rdPeek.f;return Math.max(1,Math.round(p/tot*t))}
 function rdPeekUI(){const el=$('#rd');if(!el)return;let c=$('#rdPeek');if(!rdPeek){if(c)c.remove();return}if(!c){c=document.createElement('div');c.id='rdPeek';c.className='rd-peek';el.appendChild(c)}const pg=rdPeekPg();c.innerHTML=`<button data-a="rdPeekBack">↩ ${pg?L(`Вернуться на стр. ${pg}`,`Back to p. ${pg}`):L('Вернуться, где читала','Back to my place')}</button><button class="x" data-a="rdPeekStay">${L('Читать отсюда','Read from here')}</button>`}
 async function rdStart(id,tg){const b=S.books[id];if(!b)return;let d=null;try{d=await IDB.get('rd:'+id)}catch(e){}if(!d||!d.ch||!d.ch.length){toast(L('Файл книги не найден, выбери его заново','File not found'));rdPick(id);return}
-  rdB=id;rdD=d;rdDedup(id);let el=$('#rd');if(!el){el=document.createElement('div');el.id='rd';document.body.appendChild(el)}el.className='rd';el.innerHTML=rdHTML();rdTheme();rdTrack.l=null;document.body.classList.add('rdon');
+  rdB=id;rdD=d;rdDedup(id);if(!rdSess||rdSess.id!==id)rdSess={id,p:b.current||0};try{rdMidArm()}catch(e){}let el=$('#rd');if(!el){el=document.createElement('div');el.id='rd';document.body.appendChild(el)}el.className='rd';el.innerHTML=rdHTML();rdTheme();rdTrack.l=null;document.body.classList.add('rdon');
   const pos=(S.rdp||{})[id];rdPeek=tg&&pos?{c:pos.c,f:pos.f}:null;rdPeekUI();if(tg&&tg.c!=null)rdChap(tg.c,0,()=>rdShowOff(tg.s,tg.n||1));else if(pos&&!tg)rdChap(pos.c,pos.f);else{const t=totalOf(b),fr=tg&&tg.p!=null?(t?Math.min(1,tg.p/t):0):(t&&b.current?b.current/t:0);const tot=d.len.reduce((a,x)=>a+x,0);let need=fr*tot,c=0;while(c<d.len.length-1&&need>d.len[c]){need-=d.len[c];c++}rdChap(c,d.len[c]?need/d.len[c]:0)}
   rdTouch();rdSheetSwipe(el)}
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='rdBrR'){S.rdBr=+e.target.value;rdTheme();clearTimeout(rdTheme.t);rdTheme.t=setTimeout(save,500)}});
@@ -7354,7 +7372,7 @@ const rdActions={ rdChs:()=>{const p=$('#rdPan');if(!p)return;if(!p.classList.co
   rdPgKeep:d=>{closeSheet(true);rdStart(d.id)},
   rdOpen:d=>{const id=d.id;closeSheet(true);if(S.rdHas&&S.rdHas[id])rdStart(id);else rdPick(id)},
   rdClose:()=>{rdTapSel=null;const b=S.books[rdB];let v=0;try{v=rdPageNow()}catch(e){}const el=$('#rd');if(el)el.remove();document.body.classList.remove('rdon');try{getSelection().removeAllRanges()}catch(e){}
-    if(!rdPeek&&b&&b.status==='reading'&&v>(b.current||0)){applyLog(b.id,v);setTimeout(nextCeleb,260)}else if(rdAuto.dirty)render();const pd=rdAuto.pend||[];rdAuto.pend=null;if(pd.length){pd.slice(1).forEach(x=>queue.push(x[0]));setTimeout(()=>{if(!sheetKind)openSheet(pd[0][0],pd[0][1]);else queue.unshift(pd[0][0])},260)}else if(queue.length)setTimeout(nextCeleb,260);rdAuto.t=0;rdAuto.dirty=0;rdAuto.qu=0;const tq=rdAuto.tq;rdAuto.tq=null;if(tq&&tq.length)setTimeout(()=>toast(tq[tq.length-1]),700);rdPeek=null;rdD=null},
+    if(!rdPeek&&b&&b.status==='reading'&&v>(b.current||0)){const T0=toast;if(rdSess)toast=()=>{};try{applyLog(b.id,v)}finally{toast=T0}setTimeout(nextCeleb,260)}else if(rdAuto.dirty)render();const sm=rdSessMsg(b);rdSess=null;if(sm)setTimeout(()=>{toast.hold=0;toast(sm);toast.hold=Date.now()+2800},320);const pd=rdAuto.pend||[];rdAuto.pend=null;if(pd.length){pd.slice(1).forEach(x=>queue.push(x[0]));setTimeout(()=>{if(!sheetKind)openSheet(pd[0][0],pd[0][1]);else queue.unshift(pd[0][0])},260)}else if(queue.length)setTimeout(nextCeleb,260);rdAuto.t=0;rdAuto.dirty=0;rdAuto.qu=0;const tq=rdAuto.tq;rdAuto.tq=null;if(tq&&tq.length&&!sm)setTimeout(()=>toast(tq[tq.length-1]),700);rdPeek=null;rdD=null},
   rdTag:()=>{const p=$('#rdPan');if(!p.classList.contains('hidden')&&p.dataset.k==='tag'){p.classList.add('hidden');return}if(rdTapSel){A.rdTapX()}p.dataset.k='tag';p.innerHTML=rdTagHTML();p.classList.remove('hidden')},
   rdTagK:d=>{rdTk=+d.k;$('#rdPan').innerHTML=rdTagHTML()},
   rdTagPage:()=>{const b=S.books[rdB];if(!b)return;const q=rdPointOff('top');b.stk=b.stk||[];b.stk.push({p:rdPageNow(),c:rdTk,t:'',rc:q.c,rs:q.o,rn:1});save();$('#rdPan').classList.add('hidden');toast(`🏷 «${stkName(rdTk)}» ${L('на этой странице','on this page')}`);rdNoteOpen(b.stk.length-1,0)},
@@ -7724,7 +7742,7 @@ let plPlan='y',plOk=false,plBgLoading=false,xsP='y';
 /* --- фоны: отдельный файл, грузим только подписчицам --- */
 function plBgLoad(cb){if(window.PLUS_BG){cb&&cb();return}if(plBgLoading){if(cb)setTimeout(()=>plBgLoad(cb),400);return}plBgLoading=true;const s=document.createElement('script');s.src='plus-bg.js?v=1';s.onload=()=>{plBgLoading=false;cb&&cb()};s.onerror=()=>{plBgLoading=false;try{s.remove()}catch(e){}if(cb)toast('Не получилось загрузить фоны. Проверь интернет и попробуй еще раз')};document.head.appendChild(s)}
 function plLightTheme(){try{const c=getComputedStyle(document.body).backgroundColor.match(/\d+/g);if(!c)return false;return (+c[0]*.3+ +c[1]*.59+ +c[2]*.11)>150}catch(e){return false}}
-function plApply(){const b=document.body;['sk-puz','sk-neon','sk-perl','pbg','pbg-d','pbg-l'].forEach(c=>b.classList.remove(c));
+function plApply(){const b=document.body;try{if(!document.getElementById('boot')&&document.documentElement.style.background)document.documentElement.style.background=''}catch(e){}['sk-puz','sk-neon','sk-perl','pbg','pbg-d','pbg-l'].forEach(c=>b.classList.remove(c));
   let pb=document.getElementById('pbg');
   if(!isPlus()){if(pb)pb.remove();b.classList.toggle('lbg',false);plTabs(false);return}
   const bg=S.plusBg,sk=S.plusSkin;
@@ -7916,10 +7934,39 @@ document.addEventListener('input',e=>{const id=e.target&&e.target.id;if(id==='rd
   setTimeout(()=>{try{if(on){navigator.serviceWorker.register('sw.js').catch(()=>{});const send=()=>navigator.serviceWorker.ready.then(reg=>{const L=[location.origin+location.pathname].concat(performance.getEntriesByType('resource').map(x=>x.name).filter(n=>n.indexOf(location.origin)===0&&!/\/api\//.test(n)&&!/sw\.js/.test(n)&&/\.(js|css|wasm|woff2?|ttf|otf|png|jpe?g|webp|svg|webmanifest)(\?|$)/i.test(n)));if(reg.active)reg.active.postMessage({cache:L})}).catch(()=>{});send();setTimeout(send,30000);setTimeout(send,90000)}else navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{})}catch(e){}},3000);
   setTimeout(()=>{try{if(isPlus())plBgLoad()}catch(e){}},9000)})();
 
+let rdSess=null;
+function rdSessMsg(b){try{if(!rdSess||!b||rdSess.id!==b.id)return '';const n=(b.current||0)-rdSess.p;return n>0?'📖 За это чтение: +'+n+' '+plural(n,PG):''}catch(e){return ''}}
+
+/* перед полуночью читалка сама записывает прочитанное во вчерашний день */
+function rdMidArm(){clearTimeout(rdMidArm.t);const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,0);const ms=m-n-1500;rdMidArm.t=setTimeout(()=>{try{if(rdD&&!rdPeek)rdAuto()}catch(e){}setTimeout(rdMidArm,3000)},Math.max(ms,0))}
+
+{const _t=toast;toast=function(t){const w=(toast.hold||0)-Date.now();if(w>0){setTimeout(()=>toast(t),w+50);return}return _t.apply(this,arguments)}}
+
+/* --- печеньки: видно, что покормила --- */
+let plFeedT=0;const plTi=()=>{try{return kindOf(activePet())==='boy'?'🍫':'🍪'}catch(e){return '🍪'}};const UG=['угощение','угощения','угощений'];
+function plFeedPop(t){const bt=document.querySelector('[data-a=feedPet]');if(!bt)return;const r=bt.getBoundingClientRect();let d=document.getElementById('feedPop');if(d)d.remove();d=document.createElement('div');d.id='feedPop';d.innerHTML=`<b>${esc(t)}</b><small>+5 опыта · ${plTi()} осталось ${S.treats||0}</small>`;d.style.left=Math.round(r.left+r.width/2)+'px';d.style.top=Math.round(r.top-10)+'px';document.body.appendChild(d);setTimeout(()=>{d.classList.add('go')},1900);setTimeout(()=>d.remove(),2400)}
+/* --- окошко подтверждения --- */
+function plConf(h){let d=document.getElementById('plConf');if(d)d.remove();d=document.createElement('div');d.id='plConf';d.innerHTML=`<div class="pc-in">${h}</div>`;d.addEventListener('click',e=>{if(e.target===d)d.remove()});document.body.appendChild(d)}
+const PL_MELT=10,PL_OBS=20,PL_OBS_MAX=2;
+function plObsMiss(){try{const a=advS();if(a.obs||(a.deal||0)!==4)return 0;const day=Math.min(advDay()||0,31),sv=a.obsSv||{};if(Object.keys(sv).length>=PL_OBS_MAX)return 0;for(let d=day-1;d>=Math.max(2,day-2);d--){if(sv[d])continue;if(advLvAt(d)!==4)return 0;const ok=advCred(dayKey(new Date(ADV_Y,11,d)))>=Math.round(ADV_DEALS[4].r*(ADV_SPEC[d]||1));if(!ok)return d}return 0}catch(e){return 0}}
+function plAdvCal(h){try{const n=S.treats||0,m=plObsMiss(),a=advS();let add=`<div class="adv-need pl-ck">${plTi()} У тебя ${n} ${plural(n,UG)}. Ими можно растопить окошко во льду или спасти серию для трофея</div>`;
+  if(m)add+=`<div class="adv-need pl-obs">Ночь ${m} декабря не оплачена, и серия для Обсидианового трофея прервалась.<button class="pl-ckb" data-a="plObsSave" data-n="${m}">Спасти серию за ${PL_OBS}${' '+plTi()}</button><small>Можно ${PL_OBS_MAX-Object.keys(a.obsSv||{}).length} ${plural(PL_OBS_MAX-Object.keys(a.obsSv||{}).length,['раз','раза','раз'])} за адвент</small></div>`;
+  const i=h.indexOf('<div class="adv-hb">');return i>0?h.slice(0,i)+add+h.slice(i):h+add}catch(e){return h}}
+Object.assign(plusActions,{
+  plMeltAsk:d=>{const n=+d.n,c=S.treats||0,left=advLeft(n);plConf(`<b>Окошко ${n} декабря во льду</b><p>Прочитай еще ${left} ${plural(left,PG)} сверх нормы сегодняшней ночи — или растопи его угощениями.</p>${c>=PL_MELT?`<button class="pc-go" data-a="plMelt" data-n="${n}">Растопить за ${PL_MELT}${' '+plTi()}</button>`:`<p class="pc-no">Нужно ${PL_MELT}${' '+plTi()}, у тебя ${c}. Угощения дают за задание дня, таймер чтения и прочитанные книги</p>`}<button class="pc-x" data-a="plConfX">Закрыть</button>`)},
+  plMelt:d=>{const n=+d.n;if((S.treats||0)<PL_MELT)return;const a=advS();a.melt=a.melt||{};a.melt[n]=1;S.treats-=PL_MELT;save();const c=document.getElementById('plConf');if(c)c.remove();advRefresh();toast(`❄️ Окошко ${n} декабря растаяло. Можно открывать`)},
+  plObsSave:d=>{const n=+d.n,c=S.treats||0;if(c<PL_OBS){toast(`Нужно ${PL_OBS}${' '+plTi()}, у тебя ${c}`);return}plConf(`<b>Спасти серию?</b><p>Ночь ${n} декабря засчитается для Обсидианового трофея, и серия продолжится.</p><button class="pc-go" data-a="plObsGo" data-n="${n}">Спасти за ${PL_OBS}${' '+plTi()}</button><button class="pc-x" data-a="plConfX">Не сейчас</button>`)},
+  plObsGo:d=>{const n=+d.n;if((S.treats||0)<PL_OBS)return;const a=advS();a.obsSv=a.obsSv||{};if(Object.keys(a.obsSv).length>=PL_OBS_MAX)return;a.obsSv[n]=1;S.treats-=PL_OBS;save();const c=document.getElementById('plConf');if(c)c.remove();advRefresh();toast('🖤 Серия спасена. Эрон делает вид, что не заметил')},
+  plConfX:()=>{const c=document.getElementById('plConf');if(c)c.remove()}
+});
+
 plusActions.abLic=async()=>{let t='';try{t=await (await fetch('licenses.txt',{cache:'no-cache'})).text()}catch(e){}openSheet('<h3>Лицензии</h3>'+(t?'<pre style="white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.45;opacity:.85">'+esc(t)+'</pre>':'<p class="hint">Не получилось загрузить. Проверь интернет</p>'),'lic')};
 {const _s=save;save=function(){const r=_s.apply(this,arguments);try{plAutoKick()}catch(e){}return r}}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{plApply()}catch(e){}try{plOwnerCheck()}catch(e){}return r}}
 {const _st=statsHTML;statsHTML=function(){return _st.apply(this,arguments)+plusStatsHTML()}}
+{const _c=advCalHTML;advCalHTML=function(){return plAdvCal(_c.apply(this,arguments))}}
+{const _s=say;say=function(t){_s.apply(this,arguments);if(Date.now()-plFeedT<1500)plFeedPop(t)}}
+{const _f=feedPet;feedPet=function(){if(S.treats>0)plFeedT=Date.now()+700;return _f.apply(this,arguments)}}
 {const _th=themeSheet;themeSheet=function(){return plThemeAdd(_th.apply(this,arguments))}}
 {const _n=rdApplyNames;rdApplyNames=function(f){_n.apply(this,arguments);if(RD_OWN()){try{rdDictApply(f)}catch(e){}try{rdAccApply(f)}catch(e){}}}}
 {const _t=rdTheme;rdTheme=function(){const r=_t.apply(this,arguments);try{rdPlusApply()}catch(e){}return r}}
