@@ -7960,6 +7960,17 @@ Object.assign(plusActions,{
   plConfX:()=>{const c=document.getElementById('plConf');if(c)c.remove()}
 });
 
+/* --- iOS 26: нижнее меню иногда «уплывает» — мягко возвращаем его на место --- */
+(function(){if(!/iPhone|iPad|iPod/.test(navigator.userAgent))return;let busy=0;
+  const nudge=()=>{if(busy)return;busy=1;try{const y=window.scrollY;window.scrollTo(0,y>0?y-1:y+1);requestAnimationFrame(()=>{window.scrollTo(0,y);setTimeout(()=>{busy=0},350)})}catch(e){busy=0}};
+  const off=()=>{try{const t=document.querySelector('.tabbar');if(!t)return false;const r=t.getBoundingClientRect(),h=(window.visualViewport?visualViewport.height:window.innerHeight);return Math.abs(h-r.bottom)>40}catch(e){return false}};
+  document.addEventListener('focusout',e=>{if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))setTimeout(nudge,350)});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(nudge,350)});
+  window.addEventListener('pageshow',()=>setTimeout(nudge,350));
+  let st;window.addEventListener('scroll',()=>{if(busy)return;clearTimeout(st);st=setTimeout(()=>{if(off())nudge()},300)},{passive:true});
+  if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(()=>{if(off())nudge()},250));
+})();
+
 plusActions.abLic=async()=>{let t='';try{t=await (await fetch('licenses.txt',{cache:'no-cache'})).text()}catch(e){}openSheet('<h3>Лицензии</h3>'+(t?'<pre style="white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.45;opacity:.85">'+esc(t)+'</pre>':'<p class="hint">Не получилось загрузить. Проверь интернет</p>'),'lic')};
 {const _s=save;save=function(){const r=_s.apply(this,arguments);try{plAutoKick()}catch(e){}return r}}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{plApply()}catch(e){}try{plOwnerCheck()}catch(e){}return r}}
