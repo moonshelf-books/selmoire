@@ -15,20 +15,24 @@ const ok = r => r && r.ok && r.status === 200 && r.type === 'basic';
 
 async function fresh(u) {
   const r = await fetch(u.href, { cache: 'no-store', credentials: 'same-origin' });
-  if (ok(r)) { const c = await caches.open(C); await c.put(DOC, r.clone()); }
-  return r;
+  // Копию в «склад» кладем параллельно: страница начинает показываться сразу, не дожидаясь, пока скачается весь файл
+  let save = null;
+  if (ok(r)) { const cl = r.clone(); save = caches.open(C).then(c => c.put(DOC, cl)).catch(() => {}); }
+  return { r, save };
 }
 
-async function page(e, u) {
+async function page(u) {
   const c = await caches.open(C);
   // Нажали «Обновить» — берем новую версию из интернета
   if (u.searchParams.has('u')) {
-    try { return await fresh(u); } catch (x) { return (await c.match(DOC)) || Response.error(); }
+    try { const f = await fresh(u); return { resp: f.r, save: f.save }; }
+    catch (x) { return { resp: (await c.match(DOC)) || Response.error(), save: null }; }
   }
   const hit = await c.match(DOC);
   const net = fresh(u).catch(() => null);
-  if (hit) { e.waitUntil(net); return hit; }
-  return (await net) || Response.error();
+  if (hit) return { resp: hit, save: net.then(f => f && f.save) };
+  const f = await net;
+  return { resp: f ? f.r : Response.error(), save: f ? f.save : null };
 }
 
 async function file(req, u) {
@@ -69,7 +73,7 @@ self.addEventListener('fetch', e => {
   if (u.pathname.includes('/api/')) return;
   if (r.headers.has('range') || u.searchParams.has('vc')) return;
   const scope = new URL(self.registration.scope).pathname;
-  if (u.pathname === scope || u.pathname === scope + 'index.html') { e.respondWith(page(e, u)); return; }
+  if (u.pathname === scope || u.pathname === scope + 'index.html') { const p = page(u); e.respondWith(p.then(x => x.resp)); e.waitUntil(p.then(x => x.save).catch(() => {})); return; }
   if (/\.(js|css|wasm|woff2?|ttf|otf|png|jpe?g|webp|svg|webmanifest)$/i.test(u.pathname) && !/\/sw\.js$/.test(u.pathname)) {
     e.respondWith(file(r, u));
   }
