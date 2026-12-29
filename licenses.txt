@@ -708,7 +708,40 @@ Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manro
 ================ Шрифт Marck Script (интерфейс) ================
 Copyright (c) 2011, Denis Masharov <denis.masharov@gmail.com>, Marck Fogel, with Reserved Font Names "Marck Script".
 
-Все шрифты выше (четыре шрифта читалки и шесть шрифтов интерфейса) распространяются по лицензии SIL Open Font License 1.1:
+================ Шрифт Caveat (письма героя: Байкер) ================
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+================ Шрифт Comforter (письма героя: Телохранитель) ================
+Copyright 2015 The Comforter Project Authors (https://github.com/googlefonts/comforter)
+
+================ Шрифт Kurale (письма героя: Всадник дракона) ================
+Copyright 2013 The Kurale Project Authors (edu@tipo.net.ar)
+
+================ Шрифт Bad Script (письма героя: Владелец ночного клуба) ================
+Copyright 2011 The Bad Script Project Authors (https://github.com/alexeiva/badscript)
+
+================ Шрифт Prata (письма героя: Безжалостный босс) ================
+Copyright 2011 The Prata Project Authors (https://github.com/cyrealtype/Prata)
+
+================ Шрифт Great Vibes (письма героя: Холодный ректор академии и подпись босса) ================
+Copyright 2015 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+
+================ Шрифт Ledger (письма героя: Дон с татуировками) ================
+Copyright (c) 2012, Denis Masharov <denis.masharov@gmail.com>, with Reserved Font Name "Ledger".
+
+================ Шрифт Tenor Sans (письма героя: Ледяной принц) ================
+Copyright (c) 2011, Denis Masharov <denis.masharov@gmail.com>, with Reserved Font Name "Tenor", "Tenor Sans".
+
+================ Шрифт Oranienbaum (письма героя: Темный маг) ================
+Copyright (c) 2012, Oleg Pospelov (oleg@pospelov.com), Jovanny Lemonad (lemonad@jovanny.ru), with Reserved Font Name 'Oranienbaum'
+
+================ Шрифт Neucha (письма героя: Демон из бездны) ================
+Copyright (c) 2008-2010 by Jovanny Lemonad (http://www.jovanny.ru)
+
+================ Шрифт Jura (письма героя: Падший ангел) ================
+Copyright 2019 The Jura Project Authors (https://github.com/ossobuffo/jura)
+
+Все шрифты выше (четыре шрифта читалки, шесть шрифтов интерфейса и одиннадцать шрифтов писем героев) распространяются по лицензии SIL Open Font License 1.1:
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
